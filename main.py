@@ -27,6 +27,11 @@ MAX_CHARS = 280
 def acceptable(text):
     if not text or text != text.strip():
         return False
+    if "\n" in text or "\r" in text:
+        return False
+    # The placard is one sentence: exactly one full stop, the final one.
+    if text.count(".") != 1 or not text.endswith("."):
+        return False
     if len(text) > MAX_CHARS:
         return False
     return all(c.isprintable() for c in text)
